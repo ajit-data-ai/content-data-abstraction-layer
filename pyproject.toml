@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "content-dal"
+version = "0.4.1"
+description = "Data abstraction layer for cross-team content analytics — unified metrics over BigQuery, GCS, and local Parquet sources."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ajit Zod", email = "ajitzod20@gmail.com" }]
+readme = "README.md"
+keywords = ["data", "analytics", "bigquery", "content", "metrics"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+
+dependencies = [
+    "pandas>=2.0",
+    "pyarrow>=14.0",
+    "pydantic>=2.0",
+    "typing-extensions>=4.0",
+]
+
+[project.optional-dependencies]
+bigquery = ["google-cloud-bigquery>=3.10", "db-dtypes>=1.2"]
+gcs = ["google-cloud-storage>=2.10"]
+all = ["content-dal[bigquery,gcs]"]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "pytest-mock>=3.12",
+    "black>=24.0",
+    "ruff>=0.3",
+    "mypy>=1.8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=content_dal --cov-report=term-missing"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+ignore_missing_imports = true
